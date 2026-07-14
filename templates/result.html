@@ -1,0 +1,1280 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+HireAI Intelligence Report
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container py-5">
+
+
+<!-- HEADER -->
+
+<div class="text-center mb-5">
+
+
+<div class="ai-logo">
+
+🤖
+
+</div>
+
+
+
+<h1 class="fw-bold text-primary">
+
+HireAI Resume Intelligence Report
+
+</h1>
+
+
+
+<p class="text-muted fs-5">
+
+AI-powered resume evaluation and ATS optimization dashboard
+
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- SCORE CARDS -->
+
+
+<div class="row g-4 mb-5">
+
+
+
+<div class="col-lg-4">
+
+
+<div class="dashboard-card text-center">
+
+
+<div class="icon-box bg-primary-subtle">
+
+<i class="bi bi-speedometer2"></i>
+
+</div>
+
+
+<h5>
+
+Resume Score
+
+</h5>
+
+
+
+<h1 class="text-primary">
+
+{{ score }}%
+
+</h1>
+
+
+
+<p>
+
+Overall Resume Quality
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-lg-4">
+
+
+<div class="dashboard-card text-center">
+
+
+<div class="icon-box bg-success-subtle">
+
+<i class="bi bi-check-circle"></i>
+
+</div>
+
+
+<h5>
+
+ATS Match Score
+
+</h5>
+
+
+
+<h1 class="text-success">
+
+{{ ats_score }}%
+
+</h1>
+
+
+
+<p>
+
+Job Description Compatibility
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-lg-4">
+
+
+<div class="dashboard-card text-center">
+
+
+<div class="icon-box bg-warning-subtle">
+
+<i class="bi bi-award"></i>
+
+</div>
+
+
+
+<h5>
+
+Resume Status
+
+</h5>
+
+
+
+{% if score >= 80 %}
+
+
+<h2 class="text-success">
+
+Excellent
+
+</h2>
+
+
+<span class="badge bg-success">
+
+Interview Ready
+
+</span>
+
+
+
+{% elif score >= 60 %}
+
+
+<h2 class="text-warning">
+
+Good
+
+</h2>
+
+
+<span class="badge bg-warning text-dark">
+
+Needs Improvement
+
+</span>
+
+
+
+{% else %}
+
+
+<h2 class="text-danger">
+
+Beginner
+
+</h2>
+
+
+<span class="badge bg-danger">
+
+Improve Resume
+
+</span>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PROFILE CARD -->
+
+
+<div class="dashboard-card mb-5">
+
+
+<h3>
+
+👤 Candidate Profile
+
+</h3>
+
+
+<hr>
+
+
+
+<div class="row text-center">
+
+
+
+<div class="col-md-4">
+
+
+<h6 class="text-muted">
+
+Resume Type
+
+</h6>
+
+
+<h5>
+
+Python Developer
+
+</h5>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-4">
+
+
+<h6 class="text-muted">
+
+Analysis Type
+
+</h6>
+
+
+<h5>
+
+AI + ATS Analysis
+
+</h5>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-4">
+
+
+<h6 class="text-muted">
+
+Status
+
+</h6>
+
+
+<h5 class="text-success">
+
+Completed
+
+</h5>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SCORE CIRCLE -->
+
+
+<div class="dashboard-card text-center mb-5">
+
+
+<h3>
+
+📊 Overall Performance
+
+</h3>
+
+
+
+<div class="score-circle mx-auto mt-4">
+
+
+<div>
+
+
+<h1>
+
+{{ score }}%
+
+</h1>
+
+
+<p>
+
+Resume Score
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+<!-- =========================
+     RESUME DETAILS
+========================= -->
+
+
+<div class="row g-4 mb-5">
+
+
+<!-- TECHNICAL SKILLS -->
+
+
+<div class="col-lg-6">
+
+
+<div class="dashboard-card h-100">
+
+
+<h3>
+
+🛠 Technical Skills
+
+</h3>
+
+
+<hr>
+
+
+
+{% if skills %}
+
+
+<div class="skill-container">
+
+
+{% for skill in skills %}
+
+
+<span class="skill-badge">
+
+{{ skill }}
+
+</span>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+{% else %}
+
+
+<div class="alert alert-warning">
+
+No technical skills detected
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- EDUCATION -->
+
+
+<div class="col-lg-6">
+
+
+<div class="dashboard-card h-100">
+
+
+<h3>
+
+🎓 Education
+
+</h3>
+
+
+<hr>
+
+
+
+{% if education %}
+
+
+
+<div class="timeline">
+
+
+{% for item in education %}
+
+
+<div class="timeline-item">
+
+
+<i class="bi bi-mortarboard-fill"></i>
+
+
+<span>
+
+{{ item }}
+
+</span>
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+<div class="alert alert-secondary">
+
+Education details not found
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- CERTIFICATIONS & EXPERIENCE -->
+
+
+<div class="row g-4 mb-5">
+
+
+<!-- CERTIFICATIONS -->
+
+
+<div class="col-lg-6">
+
+
+<div class="dashboard-card">
+
+
+<h3>
+
+🏆 Certifications
+
+</h3>
+
+
+<hr>
+
+
+
+{% if certifications %}
+
+
+<div class="skill-container">
+
+
+
+{% for cert in certifications %}
+
+
+
+<span class="cert-badge">
+
+<i class="bi bi-patch-check"></i>
+
+{{ cert }}
+
+
+</span>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+<div class="alert alert-secondary">
+
+No certifications detected
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- EXPERIENCE -->
+
+
+<div class="col-lg-6">
+
+
+<div class="dashboard-card">
+
+
+<h3>
+
+💼 Work Experience
+
+</h3>
+
+
+<hr>
+
+
+
+{% if experience %}
+
+
+
+<div class="experience-box">
+
+
+{{ experience }}
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-secondary">
+
+No work experience detected
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- PROJECTS -->
+
+
+<div class="dashboard-card mb-5">
+
+
+<h3>
+
+📂 Projects Analysis
+
+</h3>
+
+
+<hr>
+
+
+
+{% if projects %}
+
+
+
+<div class="row g-3">
+
+
+
+{% for project in projects %}
+
+
+
+<div class="col-md-6">
+
+
+<div class="project-card">
+
+
+<i class="bi bi-folder-fill"></i>
+
+
+<h5>
+
+{{ project }}
+
+</h5>
+
+
+<p>
+
+Project detected from resume
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+<div class="alert alert-secondary">
+
+No projects found
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- RESUME ANALYTICS -->
+
+
+<div class="dashboard-card mb-5">
+
+
+<h3>
+
+📈 Resume Analytics
+
+</h3>
+
+
+<hr>
+
+
+
+<div class="row text-center">
+
+
+
+<div class="col-md-3">
+
+
+<h1 class="text-primary">
+
+{{ skills|length }}
+
+</h1>
+
+
+<p>
+
+Skills
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<h1 class="text-success">
+
+{{ projects|length }}
+
+</h1>
+
+
+<p>
+
+Projects
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<h1 class="text-warning">
+
+{{ certifications|length }}
+
+</h1>
+
+
+<p>
+
+Certificates
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<h1 class="text-danger">
+
+{{ education|length }}
+
+</h1>
+
+
+<p>
+
+Education
+
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+<!-- =========================
+     ATS ANALYSIS
+========================= -->
+
+
+<div class="row g-4 mb-5">
+
+
+<!-- MATCHED SKILLS -->
+
+
+<div class="col-lg-6">
+
+
+<div class="dashboard-card h-100">
+
+
+<h3 class="text-success">
+
+✅ ATS Matched Skills
+
+</h3>
+
+
+<hr>
+
+
+
+{% if matched %}
+
+
+
+<div class="skill-container">
+
+
+
+{% for skill in matched %}
+
+
+
+<span class="match-badge">
+
+<i class="bi bi-check-circle-fill"></i>
+
+{{ skill }}
+
+</span>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-warning">
+
+No matched skills found
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MISSING SKILLS -->
+
+
+<div class="col-lg-6">
+
+
+<div class="dashboard-card h-100">
+
+
+<h3 class="text-danger">
+
+❌ Missing Skills
+
+</h3>
+
+
+<hr>
+
+
+
+{% if missing %}
+
+
+
+<div class="skill-container">
+
+
+
+{% for skill in missing %}
+
+
+
+<span class="missing-badge">
+
+<i class="bi bi-x-circle-fill"></i>
+
+{{ skill }}
+
+</span>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-success">
+
+🎉 Excellent! No missing skills detected.
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- =========================
+     AI RECOMMENDATION
+========================= -->
+
+
+<div class="dashboard-card mb-5">
+
+
+<h3>
+
+💡 AI Career Recommendations
+
+</h3>
+
+
+<hr>
+
+
+
+{% if suggestions %}
+
+
+
+<div class="recommendation-list">
+
+
+
+{% for item in suggestions %}
+
+
+
+<div class="recommendation-item">
+
+
+<i class="bi bi-stars"></i>
+
+
+{{ item }}
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="alert alert-success">
+
+Your resume is already optimized.
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- =========================
+     FINAL SUMMARY
+========================= -->
+
+
+<div class="dashboard-card mb-5">
+
+
+<h3>
+
+📋 AI Resume Summary
+
+</h3>
+
+
+<hr>
+
+
+
+{% if score >= 80 %}
+
+
+
+<div class="summary-success">
+
+
+<h3>
+
+⭐ Excellent Resume
+
+</h3>
+
+
+
+<p>
+
+Your resume is highly ATS compatible.
+It contains strong skills, projects and
+professional keywords required by recruiters.
+
+</p>
+
+
+</div>
+
+
+
+
+
+{% elif score >= 60 %}
+
+
+
+<div class="summary-warning">
+
+
+<h3>
+
+👍 Good Resume
+
+</h3>
+
+
+
+<p>
+
+Your resume has good potential.
+Improve keywords, achievements and
+technical depth to increase interview chances.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+{% else %}
+
+
+
+<div class="summary-danger">
+
+
+<h3>
+
+⚠ Needs Improvement
+
+</h3>
+
+
+
+<p>
+
+Your resume requires improvement.
+Add projects, certifications, skills and
+ATS-friendly keywords before applying.
+
+</p>
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- =========================
+     ACTION BUTTON
+========================= -->
+
+
+<div class="text-center mt-5 mb-5">
+
+    <a href="/" class="btn btn-primary btn-lg px-5">
+        <i class="bi bi-arrow-repeat"></i>
+        Analyze New Resume
+    </a>
+
+</div>
+
+</div>
+
+{% endblock %}
